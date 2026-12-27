@@ -1,0 +1,128 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cornerbell/button",
+	"title": "Custom Contact Button",
+	"category": "widgets",
+	"icon": "button",
+	"description": "One contact button with its own text, number, message and look. It can use the numbers saved in Settings > Cornerbell, or its own.",
+	"keywords": [
+		"whatsapp",
+		"call",
+		"button",
+		"contact",
+		"chat"
+	],
+	"textdomain": "cornerbell",
+	"attributes": {
+		"type": {
+			"type": "string",
+			"default": "whatsapp",
+			"enum": [
+				"whatsapp",
+				"call",
+				"sms",
+				"email",
+				"telegram",
+				"messenger",
+				"link"
+			]
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"to": {
+			"type": "string",
+			"default": ""
+		},
+		"message": {
+			"type": "string",
+			"default": ""
+		},
+		"subject": {
+			"type": "string",
+			"default": ""
+		},
+		"look": {
+			"type": "string",
+			"default": ""
+		},
+		"bg": {
+			"type": "string",
+			"default": ""
+		},
+		"fg": {
+			"type": "string",
+			"default": ""
+		},
+		"hoverBg": {
+			"type": "string",
+			"default": ""
+		},
+		"hoverFg": {
+			"type": "string",
+			"default": ""
+		},
+		"borderCol": {
+			"type": "string",
+			"default": ""
+		},
+		"border": {
+			"type": "string",
+			"default": ""
+		},
+		"radius": {
+			"type": "string",
+			"default": ""
+		},
+		"size": {
+			"type": "string",
+			"default": ""
+		},
+		"height": {
+			"type": "string",
+			"default": ""
+		},
+		"weight": {
+			"type": "string",
+			"default": ""
+		},
+		"uppercase": {
+			"type": "string",
+			"default": ""
+		},
+		"fullWidth": {
+			"type": "boolean",
+			"default": false
+		},
+		"icon": {
+			"type": "boolean",
+			"default": true
+		},
+		"iconPosition": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonAlign": {
+			"type": "string",
+			"default": ""
+		},
+		"newTab": {
+			"type": "string",
+			"default": ""
+		},
+		"hours": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "cornerbell-block",
+	"style": "cornerbell"
+}

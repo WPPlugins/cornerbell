@@ -1,0 +1,193 @@
+/* Cornerbell: floating and inline chat and call buttons. */
+.cnbl{--cnbl-c:#1fa855;--cnbl-f:#fff;font-family:inherit;line-height:1.3}
+.cnbl *,.cnbl *::before,.cnbl *::after{box-sizing:border-box}
+/* Themes style plain elements (links, lists, spans, buttons) and set letter spacing, capitals, italics or text
+   shadows on the whole page. The floating buttons and the pill keep their own look in any theme. The ":where()"
+   keeps these two resets lighter than every rule below them, and heavier than a theme's element rules. */
+.cnbl-float,.cnbl-st-pill,.cnbl-st-match{font-style:normal;letter-spacing:normal;word-spacing:normal;text-transform:none;text-indent:0;text-shadow:none;white-space:normal}
+.cnbl-float{font-size:16px;font-weight:400;text-align:start;color:#111827}
+.cnbl-float :where(a,button,details,div,li,span,strong,summary,ul){margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font:inherit;letter-spacing:inherit;word-spacing:inherit;text-transform:inherit;text-indent:inherit;text-shadow:inherit;text-decoration:none;text-align:inherit;white-space:inherit;list-style:none;float:none;width:auto;height:auto;min-height:0;max-width:none;opacity:1}
+.cnbl-st-pill :where(span),.cnbl-st-match :where(span){margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;word-spacing:inherit;text-transform:inherit;text-shadow:inherit}
+.cnbl .cnbl-svg{max-width:none;vertical-align:baseline}
+.cnbl-float{--cnbl-x:var(--cnbl-xd,20px);--cnbl-y:var(--cnbl-yd,20px);position:fixed;z-index:var(--cnbl-z,99990);inset-inline-end:var(--cnbl-x);display:flex;align-items:flex-end;gap:12px;margin:0;padding:0}
+.cnbl-float.cnbl-start{inset-inline-end:auto;inset-inline-start:var(--cnbl-x);align-items:flex-start}
+.cnbl-pos-bottom{bottom:calc(var(--cnbl-y) + var(--cnbl-lift,0px));flex-direction:column-reverse;transition:bottom .2s}
+.cnbl-pos-top{top:var(--cnbl-y);flex-direction:column}
+.cnbl-pos-middle{top:50%;transform:translateY(-50%);flex-direction:column}
+@media (max-width:767px){.cnbl-float{--cnbl-x:var(--cnbl-xm,16px);--cnbl-y:var(--cnbl-ym,16px)}}
+.cnbl-float.cnbl-wait{display:none}
+/* The script ends the wait, so without JavaScript there is none. */
+@media (scripting:none){.cnbl-float.cnbl-wait{display:flex}}
+/* Side by side. */
+/* --cnbl-w: the width there is (the screen; the settings preview sets its own). */
+.cnbl-float.cnbl-row{flex-direction:row-reverse;flex-wrap:wrap-reverse;align-items:center;max-width:calc(var(--cnbl-w,100vw) - 2 * var(--cnbl-x))}
+.cnbl-float.cnbl-row.cnbl-start{flex-direction:row}
+.cnbl-float.cnbl-row.cnbl-pos-top{flex-wrap:wrap}
+.cnbl-row .cnbl-btn{position:relative}
+.cnbl .cnbl-main{--cnbl-c:var(--cnbl-l,#1fa855);--cnbl-f:#fff}
+.cnbl a.cnbl-btn,.cnbl summary.cnbl-btn{display:flex;align-items:center;gap:10px;margin:0;padding:0;border:0;background:none;color:#111827;text-decoration:none;box-shadow:none;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.cnbl summary.cnbl-btn::-webkit-details-marker{display:none}
+.cnbl summary.cnbl-btn::marker{content:""}
+.cnbl-start .cnbl-btn{flex-direction:row-reverse}
+.cnbl-icon{flex:none;width:var(--cnbl-s,56px);height:var(--cnbl-s,56px);border-radius:50%;display:grid;place-items:center;color:var(--cnbl-f);background:var(--cnbl-c);transition:transform .15s ease,filter .15s ease}
+.cnbl-shadow .cnbl-icon{box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.cnbl-shape-rounded .cnbl-icon{border-radius:28%}
+.cnbl-shape-square .cnbl-icon{border-radius:10%}
+.cnbl-icon .cnbl-svg{width:52%;height:52%;display:block}
+.cnbl-btn:hover .cnbl-icon{transform:scale(1.06);filter:brightness(1.08)}
+.cnbl-hv:hover .cnbl-icon{background:var(--cnbl-h);filter:none}
+.cnbl-btn:focus{outline:0}
+.cnbl-btn:focus-visible .cnbl-icon{box-shadow:0 0 0 3px #fff,0 0 0 6px #111827}
+.cnbl-float .cnbl-label{background:#fff;color:#111827;font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.16);white-space:nowrap}
+.cnbl-sr,.cnbl-pop[open]>.cnbl-btn .cnbl-label,.cnbl-exp[open]>.cnbl-btn .cnbl-label{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+@media (min-width:768px){
+.cnbl-ld-icon .cnbl-btn:not(.cnbl-away) .cnbl-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.cnbl-ld-pill a.cnbl-btn,.cnbl-ld-pill summary.cnbl-btn{gap:0;background:var(--cnbl-c);color:var(--cnbl-f);border-radius:999px}
+.cnbl-ld-pill .cnbl-label{order:2;background:none;box-shadow:none;color:inherit;padding:0 18px 0 2px}
+.cnbl-ld-pill.cnbl-shadow .cnbl-btn{box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.cnbl-ld-pill.cnbl-shadow .cnbl-icon{box-shadow:none}
+.cnbl-ld-pill.cnbl-start .cnbl-btn{flex-direction:row}
+.cnbl-ld-tip .cnbl-label{position:absolute;bottom:calc(100% + 8px);inset-inline-end:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s}
+.cnbl-ld-tip.cnbl-start .cnbl-label{inset-inline-end:auto;inset-inline-start:0}
+.cnbl-ld-tip.cnbl-pos-top .cnbl-label{bottom:auto;top:calc(100% + 8px)}
+.cnbl-ld-tip .cnbl-btn:hover .cnbl-label,.cnbl-ld-tip .cnbl-btn:focus-visible .cnbl-label{opacity:1;visibility:visible}
+}
+@media (max-width:767px){
+.cnbl-lm-icon .cnbl-btn:not(.cnbl-away) .cnbl-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.cnbl-lm-pill a.cnbl-btn,.cnbl-lm-pill summary.cnbl-btn{gap:0;background:var(--cnbl-c);color:var(--cnbl-f);border-radius:999px}
+.cnbl-lm-pill .cnbl-label{order:2;background:none;box-shadow:none;color:inherit;padding:0 16px 0 2px}
+.cnbl-lm-pill.cnbl-start .cnbl-btn{flex-direction:row}
+.cnbl-lm-tip .cnbl-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.cnbl .cnbl-no-mobile{display:none!important}
+}
+@media (min-width:768px) and (pointer:coarse){.cnbl .cnbl-no-tablet{display:none!important}}
+@media (min-width:768px) and (pointer:fine),(min-width:768px) and (pointer:none){.cnbl .cnbl-no-desktop{display:none!important}}
+@media (max-width:767px){.cnbl-float.cnbl-no-mobile{display:none!important}}
+@media (min-width:768px) and (pointer:coarse){.cnbl-float.cnbl-no-tablet{display:none!important}}
+@media (min-width:768px) and (pointer:fine),(min-width:768px) and (pointer:none){.cnbl-float.cnbl-no-desktop{display:none!important}}
+.cnbl-away .cnbl-icon{filter:saturate(.35)}
+.cnbl .cnbl-off,.cnbl .cnbl-empty,.cnbl-float.cnbl-kb{display:none!important}
+.cnbl-pulse-once .cnbl-icon{animation:cnbl-pulse 1.8s ease-out .6s 3}
+.cnbl-pulse-repeat .cnbl-icon{animation:cnbl-pulse 1.8s ease-out 1s infinite}
+@keyframes cnbl-pulse{0%{box-shadow:0 0 0 0 rgba(17,24,39,.35)}70%,100%{box-shadow:0 0 0 16px rgba(17,24,39,0)}}
+.cnbl-enter-fade{animation:cnbl-fade .5s ease-out both}
+.cnbl-enter-slide.cnbl-pos-bottom,.cnbl-enter-slide.cnbl-pos-middle{animation:cnbl-up .5s ease-out both}
+.cnbl-enter-slide.cnbl-pos-top{animation:cnbl-down .5s ease-out both}
+.cnbl-enter-pop .cnbl-icon{animation:cnbl-pop .45s cubic-bezier(.3,1.6,.6,1) both}
+@keyframes cnbl-fade{from{opacity:0}to{opacity:1}}
+@keyframes cnbl-up{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+@keyframes cnbl-down{from{opacity:0;translate:0 -24px}to{opacity:1;translate:0 0}}
+@keyframes cnbl-pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.cnbl,.cnbl *{animation:none!important;transition:none!important}}
+.cnbl-pop,.cnbl-exp{position:relative;margin:0;padding:0}
+/* In a row, a list opens from the corner, not from its own button. */
+.cnbl-row .cnbl-pop{position:static}
+/* One button that unfolds the others. */
+.cnbl-set{position:absolute;z-index:1;display:flex;gap:12px;bottom:calc(100% + 12px);inset-inline-end:0;flex-direction:column-reverse;align-items:flex-end}
+.cnbl-start .cnbl-set{inset-inline-end:auto;inset-inline-start:0;align-items:flex-start}
+.cnbl-pos-top .cnbl-set{bottom:auto;top:calc(100% + 12px);flex-direction:column}
+.cnbl-row .cnbl-set{bottom:0;inset-inline-end:calc(100% + 12px);flex-direction:row-reverse;flex-wrap:wrap-reverse;align-items:center;width:max-content;max-width:calc(var(--cnbl-w,100vw) - 2 * var(--cnbl-x) - var(--cnbl-s,56px) - 12px)}
+.cnbl-row.cnbl-start .cnbl-set{inset-inline-end:auto;inset-inline-start:calc(100% + 12px);flex-direction:row}
+.cnbl-row.cnbl-pos-top .cnbl-set{bottom:auto;top:0;flex-direction:row-reverse;flex-wrap:wrap}
+.cnbl-row.cnbl-pos-top.cnbl-start .cnbl-set{flex-direction:row}
+.cnbl-exp[open] .cnbl-set>*{animation:cnbl-in .2s ease-out both}
+.cnbl-exp[open] .cnbl-set>:nth-child(2){animation-delay:.04s}
+.cnbl-exp[open] .cnbl-set>:nth-child(3){animation-delay:.08s}
+.cnbl-exp[open] .cnbl-set>:nth-child(4){animation-delay:.12s}
+.cnbl-exp[open] .cnbl-set>:nth-child(n+5){animation-delay:.16s}
+@keyframes cnbl-in{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.cnbl-icon .cnbl-x{display:none}
+.cnbl [open]>.cnbl-main .cnbl-svg{display:none}
+.cnbl [open]>.cnbl-main .cnbl-x{display:block}
+.cnbl-panel{position:absolute;bottom:calc(100% + 12px);inset-inline-end:0;width:290px;max-width:calc(100vw - 2 * var(--cnbl-x,20px));background:#fff;color:#111827;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.2);overflow:hidden;font-size:14px;text-align:start;z-index:2}
+.cnbl-pos-top .cnbl-panel{bottom:auto;top:calc(100% + 12px)}
+.cnbl-start .cnbl-panel{inset-inline-end:auto;inset-inline-start:0}
+.cnbl-head{padding:12px 14px;border-top:4px solid var(--cnbl-c);background:#f8fafc}
+.cnbl-head strong{display:block;font-size:15px;font-weight:700}
+.cnbl-head span{display:block;font-size:13px;color:#4b5563;margin-top:2px}
+.cnbl ul.cnbl-list{list-style:none;margin:0;padding:0}
+.cnbl ul.cnbl-list li{margin:0;padding:0;list-style:none}
+.cnbl a.cnbl-row{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#111827;text-decoration:none;box-shadow:none;border-top:1px solid #eef2f7}
+.cnbl ul.cnbl-list li:first-child a.cnbl-row{border-top:0}
+.cnbl a.cnbl-row:hover{background:#f8fafc}
+.cnbl a.cnbl-row:focus{outline:0}
+.cnbl a.cnbl-row:focus-visible{outline:2px solid #111827;outline-offset:-2px}
+.cnbl-av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--cnbl-f);background:var(--cnbl-c);background:color-mix(in srgb,var(--cnbl-c),#000 25%);overflow:hidden}
+.cnbl-av img{width:100%;height:100%;object-fit:cover;display:block}
+.cnbl-av .cnbl-svg{width:20px;height:20px}
+.cnbl-who{display:flex;flex-direction:column;min-width:0}
+.cnbl-name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cnbl-sub{font-size:12.5px;color:#4b5563;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cnbl-sub:empty{display:none}
+.cnbl-state{margin-inline-start:auto;font-size:12px;color:#4b5563;white-space:nowrap}
+.cnbl-away .cnbl-av{filter:grayscale(1);opacity:.75}
+.cnbl-greet{position:absolute;inset-inline-end:0;bottom:calc(100% + 12px);width:max-content;max-width:min(260px,calc(100vw - 2 * var(--cnbl-x,20px)));background:#fff;color:#111827;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:12px 34px 12px 14px;font-size:14px;line-height:1.4}
+.cnbl-greet[hidden]{display:none}
+.cnbl-start .cnbl-greet{inset-inline-end:auto;inset-inline-start:0}
+.cnbl-pos-top .cnbl-greet{bottom:auto;top:calc(100% + 12px)}
+.cnbl .cnbl-greet-x{position:absolute;top:6px;inset-inline-end:6px;width:24px;height:24px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#4b5563;cursor:pointer;padding:0;text-align:center}
+/* Themes colour every hovered or focused button (Hello Elementor: white on pink). The close button keeps its own look. */
+.cnbl .cnbl-greet-x:hover,.cnbl .cnbl-greet-x:focus{background:transparent;color:#4b5563;border:0;box-shadow:none;outline:0}
+.cnbl .cnbl-greet-x:hover{background:#f1f5f9}
+.cnbl .cnbl-greet-x:focus-visible{outline:2px solid #111827;outline-offset:1px}
+.cnbl-greet-x .cnbl-svg{width:14px;height:14px}
+.cnbl-pop[open]~.cnbl-greet,.cnbl-exp[open]~.cnbl-greet{display:none}
+.cnbl-inline{display:flex;flex-wrap:wrap;gap:10px;margin:1em 0;align-items:center;clear:both}
+.cnbl.cnbl-inline{line-height:inherit}
+.cnbl-align-center{justify-content:center}
+.cnbl-align-right{justify-content:flex-end}
+.cnbl-align-left{justify-content:flex-start}
+/* Inline and order buttons. Layout only here: the look comes from the theme (cnbl-st-theme), the pill (cnbl-st-pill), your own values (cnbl-st-custom, on top of the theme's) or a copy of the shop's own button (cnbl-st-match, no theme classes). */
+.cnbl a.cnbl-chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box;text-align:center}
+/* Shop themes style every product and cart button with the same weight as the rule above and load later (Rehub: ".woocommerce a.button{display:inline-block}"), which would glue the icon to the label. The repeated classes outweigh them. */
+.cnbl.cnbl a.cnbl-chip.cnbl-chip{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.cnbl a.cnbl-chip.cnbl-ia{flex-direction:row-reverse}
+.cnbl a.cnbl-chip:focus-visible{outline:3px solid #111827;outline-offset:2px}
+.cnbl-chip .cnbl-svg{width:1.25em;height:1.25em;margin-block:-.125em;flex:none}
+.cnbl-chip .cnbl-label{overflow-wrap:normal;word-break:normal;hyphens:manual}
+.cnbl-chip.cnbl-away{opacity:.8}
+.cnbl.cnbl-loop a.cnbl-chip{max-width:100%}
+/* WooCommerce's own stylesheet (used by themes without shop styles, such as Hello Elementor) sets "display" on every button in a product grid, which would glue the icon to the label. The class is there twice to outweigh it. */
+.cnbl.cnbl-inline.cnbl-loop.cnbl-loop a.cnbl-chip{display:inline-flex}
+@media (max-width:600px){.cnbl.cnbl-inline.cnbl-loop a.cnbl-chip{padding-inline:min(1em,12px)}}
+.cnbl.cnbl-inline a.cnbl-chip.checkout-button{display:flex}
+.cnbl.cnbl-inline a.cnbl-chip.cnbl-full{width:100%;max-width:none}
+/* Themes that underline every link in the content (Storefront) must not underline the pill. */
+.cnbl.cnbl-st-pill a.cnbl-chip,.cnbl.cnbl-st-pill a.cnbl-chip:hover,.cnbl.cnbl-st-pill a.cnbl-chip:focus,.cnbl.cnbl-st-match a.cnbl-chip,.cnbl.cnbl-st-match a.cnbl-chip:hover,.cnbl.cnbl-st-match a.cnbl-chip:focus{text-decoration:none}
+.cnbl.cnbl-st-pill a.cnbl-chip{padding:10px 18px;border-radius:999px;font-weight:600;font-size:1rem;font-style:normal;line-height:1.2;letter-spacing:normal;text-transform:none;text-shadow:none;box-shadow:none;border:0}
+.cnbl.cnbl-st-pill a.cnbl-chip.cnbl-sm{padding:7px 12px;font-size:.875rem}
+.cnbl.cnbl-inline.cnbl-st-custom a.cnbl-chip{border-radius:var(--cnbl-br);border-style:solid;border-width:var(--cnbl-bw);font-size:var(--cnbl-bfs);font-weight:var(--cnbl-bfw);text-transform:var(--cnbl-btt);min-height:var(--cnbl-bh);height:auto;padding:.25em 1.25em;line-height:1.2;box-shadow:none}
+/* A copy of the shop's own Add to cart button, made by "Match my store". No theme classes, so a theme's forced button colours (!important) cannot reach it. */
+.cnbl.cnbl-inline.cnbl-st-match a.cnbl-chip{margin:0;border-radius:var(--cnbl-br);border-style:solid;border-width:var(--cnbl-bw);font-family:var(--cnbl-bff,inherit);font-size:var(--cnbl-bfs);font-weight:var(--cnbl-bfw);font-style:normal;letter-spacing:var(--cnbl-bls,normal);text-transform:var(--cnbl-btt);min-height:var(--cnbl-bh);height:auto;padding:.3em var(--cnbl-bpx,1.25em);line-height:1.2;box-shadow:none;text-shadow:none;transition:background-color .15s,color .15s,border-color .15s}
+.cnbl.cnbl-inline.cnbl-st-match.cnbl-loop a.cnbl-chip{border-radius:var(--cnbl-gr,var(--cnbl-br));border-width:var(--cnbl-gbw,var(--cnbl-bw));font-weight:var(--cnbl-gfw,var(--cnbl-bfw));min-height:var(--cnbl-gh,var(--cnbl-bh));font-size:var(--cnbl-gfs,var(--cnbl-bfs));padding-inline:var(--cnbl-gpx,var(--cnbl-bpx,1.25em))}
+.cnbl.cnbl-inline.cnbl-st-match.cnbl-col-custom.cnbl-loop a.cnbl-chip{background:var(--cnbl-gbb,var(--cnbl-bb));color:var(--cnbl-gbf,var(--cnbl-bf));border-color:var(--cnbl-gbbc,var(--cnbl-bbc))}
+.cnbl.cnbl-inline.cnbl-st-match.cnbl-col-custom.cnbl-loop a.cnbl-chip:hover,.cnbl.cnbl-inline.cnbl-st-match.cnbl-col-custom.cnbl-loop a.cnbl-chip:focus-visible{background:var(--cnbl-gbhb,var(--cnbl-bhb));color:var(--cnbl-gbhf,var(--cnbl-bhf))}
+/* Set by the order script when the grid button's text would wrap: less space at the sides, then no icon. */
+.cnbl.cnbl-inline.cnbl-loop.cnbl-loop a.cnbl-chip.cnbl-tight{padding-inline:8px;gap:6px}
+.cnbl.cnbl-loop a.cnbl-chip.cnbl-noicon .cnbl-svg{display:none}
+@media (max-width:600px){.cnbl.cnbl-inline.cnbl-st-match.cnbl-loop a.cnbl-chip{padding-inline:min(var(--cnbl-gpx,var(--cnbl-bpx,12px)),12px)}}
+/* One custom button ([cornerbell_button], [cornerbell_order]): each class switches on one property, set as a variable on its wrapper. */
+.cnbl.cnbl-inline.cnbl-o-r a.cnbl-chip{border-radius:var(--cnbl-br)}
+.cnbl.cnbl-inline.cnbl-o-b a.cnbl-chip{border-style:solid;border-width:var(--cnbl-bw)}
+.cnbl.cnbl-inline.cnbl-o-s a.cnbl-chip{font-size:var(--cnbl-bfs)}
+.cnbl.cnbl-inline.cnbl-o-w a.cnbl-chip{font-weight:var(--cnbl-bfw)}
+.cnbl.cnbl-inline.cnbl-o-u a.cnbl-chip{text-transform:var(--cnbl-btt)}
+.cnbl.cnbl-inline.cnbl-o-h a.cnbl-chip{min-height:var(--cnbl-bh);height:auto}
+.cnbl.cnbl-inline.cnbl-col-own a.cnbl-chip{background:var(--cnbl-c);background:color-mix(in srgb,var(--cnbl-c),#000 25%);color:#fff;border-color:transparent}
+.cnbl.cnbl-inline.cnbl-col-own a.cnbl-chip:hover{background:var(--cnbl-c);background:color-mix(in srgb,var(--cnbl-c),#000 25%);color:#fff;filter:brightness(1.08)}
+.cnbl.cnbl-inline.cnbl-col-custom a.cnbl-chip{background:var(--cnbl-bb);color:var(--cnbl-bf);border-color:var(--cnbl-bbc)}
+.cnbl.cnbl-inline.cnbl-col-custom a.cnbl-chip:hover,.cnbl.cnbl-inline.cnbl-col-custom a.cnbl-chip:focus-visible{background:var(--cnbl-bhb);color:var(--cnbl-bhf)}
+.cnbl.cnbl-inline a.cnbl-chip.cnbl-disabled{opacity:.55;cursor:not-allowed;filter:none}
+.cnbl-hint{flex-basis:100%;font-size:.875rem;color:#b45309}
+.cnbl-ask,.cnbl-order-wrap{margin:12px 0 4px}
+.cnbl-cart-wrap{margin:16px 0}
+.cnbl-loop{margin:8px 0 0;justify-content:center}
+.cnbl-loop.cnbl-align-left{justify-content:flex-start}
+.cnbl-loop.cnbl-align-right{justify-content:flex-end}
+.cnbl-note{padding:8px 12px;border:1px dashed #9ca3af;font-size:14px}
+/* WhatsApp only, as the owner chose: WooCommerce's own grid Add to cart (only on cards that show an order button), Proceed to checkout (cart and mini cart) and Place order. */
+.cnbl-hide-loop-atc li.product:has(.cnbl-loop) :is(.add_to_cart_button,a.button[class*="product_type_"]):not(.cnbl-chip),.cnbl-hide-loop-atc .wc-block-product:has(.cnbl-loop) :is(.wc-block-components-product-button__button,.add_to_cart_button):not(.cnbl-chip),.cnbl-hide-loop-atc .wp-block-post:has(.cnbl-loop) :is(.wc-block-components-product-button__button,.add_to_cart_button):not(.cnbl-chip){display:none!important}
+.cnbl-hide-proceed :is(.wc-proceed-to-checkout a.checkout-button,.wc-block-cart__submit-button,.woocommerce-mini-cart__buttons a.checkout,.wc-block-mini-cart__footer-checkout):not(.cnbl-chip){display:none!important}
+.cnbl-hide-place-order :is(#place_order,.wc-block-components-checkout-place-order-button):not(.cnbl-chip){display:none!important}
+.cnbl-no-atc form.cart .single_add_to_cart_button,.cnbl-no-atc form.cart button[name=add-to-cart]{display:none!important}
+@media print{.cnbl-float{display:none}}

@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cornerbell/buttons",
+	"title": "Chat and Call Buttons",
+	"category": "widgets",
+	"icon": "phone",
+	"description": "Contact buttons (WhatsApp, call and more) inside your content, using the buttons from Settings > Cornerbell.",
+	"keywords": [
+		"whatsapp",
+		"call",
+		"phone",
+		"contact",
+		"chat"
+	],
+	"textdomain": "cornerbell",
+	"attributes": {
+		"show": {
+			"type": "string",
+			"default": "both",
+			"enum": [
+				"both",
+				"whatsapp",
+				"call",
+				"all"
+			]
+		},
+		"buttonAlign": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "cornerbell-block",
+	"style": "cornerbell"
+}
